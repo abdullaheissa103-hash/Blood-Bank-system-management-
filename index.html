@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank Management System - LifeStream Team</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <div class="main-logo">
+                <i class="fas fa-tint"></i>
+            </div>
+            <div class="logo-text">
+                <h1>Blood Bank Management System</h1>
+                <p class="subtitle">Save Lives, Donate Blood</p>
+            </div>
+        </div>
+        <div class="blood-types-header">
+            <div class="blood-type-small" data-type="A+">A+</div>
+            <div class="blood-type-small" data-type="B+">B+</div>
+            <div class="blood-type-small" data-type="O+">O+</div>
+            <div class="blood-type-small" data-type="AB+">AB+</div>
+            <div class="blood-type-small" data-type="A-">A-</div>
+            <div class="blood-type-small" data-type="B-">B-</div>
+            <div class="blood-type-small" data-type="O-">O-</div>
+            <div class="blood-type-small" data-type="AB-">AB-</div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Menu Sidebar -->
+        <aside class="sidebar">
+            <nav>
+                <button onclick="showSection('dashboard')" class="active">
+                    <i class="fas fa-home"></i> Dashboard
+                </button>
+                <button onclick="showSection('addDonor')">
+                    <i class="fas fa-user-plus"></i> Add Donor
+                </button>
+                <button onclick="showSection('addRecipient')">
+                    <i class="fas fa-user-injured"></i> Add Recipient
+                </button>
+                <button onclick="showSection('recordDonation')">
+                    <i class="fas fa-syringe"></i> Record Donation
+                </button>
+                <button onclick="showSection('viewDonors')">
+                    <i class="fas fa-users"></i> View Donors
+                </button>
+                <button onclick="showSection('viewRecipients')">
+                    <i class="fas fa-hospital-user"></i> View Recipients
+                </button>
+                <button onclick="showSection('viewDonations')">
+                    <i class="fas fa-history"></i> View Donations
+                </button>
+                <button onclick="showSection('search')">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <button onclick="showSection('matching')">
+                    <i class="fas fa-handshake"></i> Matching
+                </button>
+                <button onclick="showSection('inventory')">
+                    <i class="fas fa-warehouse"></i> Blood Inventory
+                </button>
+                <button onclick="showSection('compatibility')">
+                    <i class="fas fa-heartbeat"></i> Compatibility
+                </button>
+                <button onclick="showSection('editDelete')">
+                    <i class="fas fa-edit"></i> Edit/Delete Donor
+                </button>
+                <button onclick="showSection('updateData')">
+                    <i class="fas fa-sync-alt"></i> Update Data
+                </button>
+                <button onclick="showSection('ourTeam')">
+                    <i class="fas fa-users"></i> Our Team
+                </button>
+                <button onclick="saveAllData()" class="save-btn">
+                    <i class="fas fa-save"></i> Save Data
+                </button>
+                <button onclick="clearAllData()" class="danger-btn">
+                    <i class="fas fa-trash"></i> Clear All Data
+                </button>
+            </nav>
+
+            <div class="team-section">
+                <h3>LifeStream Team</h3>
+                <div class="team-names">
+                    <p><i class="fas fa-user"></i> Abdullah Yasser Ibrahim</p>
+                    <p><i class="fas fa-user"></i> Youssef El Sayed</p>
+                    <p><i class="fas fa-user"></i> Momen Mohamed</p>
+                    <p><i class="fas fa-user"></i> Youssef Mohamed</p>
+                </div>
+                <p class="system-version">Blood Bank System v4.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Dashboard -->
+            <section id="dashboard" class="section active">
+                <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Donors</h3>
+                        <p id="donorsCount">0</p>
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Recipients</h3>
+                        <p id="recipientsCount">0</p>
+                        <i class="fas fa-hospital-user"></i>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Donations</h3>
+                        <p id="donationsCount">0</p>
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Blood Collected</h3>
+                        <p id="bloodCollected">0 ml</p>
+                        <i class="fas fa-weight"></i>
+                    </div>
+                </div>
+
+                <div class="blood-types-main">
+                    <h3>Blood Types Available</h3>
+                    <div class="blood-types-grid" id="bloodTypesGrid">
+                        <!-- Blood types will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="actions-grid">
+                        <button onclick="showSection('addDonor')" class="action-btn">
+                            <i class="fas fa-user-plus"></i> Add New Donor
+                        </button>
+                        <button onclick="showSection('recordDonation')" class="action-btn">
+                            <i class="fas fa-syringe"></i> Record Donation
+                        </button>
+                        <button onclick="showSection('addRecipient')" class="action-btn">
+                            <i class="fas fa-user-injured"></i> Add Recipient
+                        </button>
+                        <button onclick="showSection('inventory')" class="action-btn">
+                            <i class="fas fa-chart-bar"></i> Check Inventory
+                        </button>
+                    </div>
+                </div>
+
+                <div class="system-info">
+                    <h3><i class="fas fa-info-circle"></i> System Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>System Version:</strong> 4.0
+                        </div>
+                        <div class="info-item">
+                            <strong>Development Team:</strong> LifeStream
+                        </div>
+                        <div class="info-item">
+                            <strong>Last Updated:</strong> <span id="lastUpdated">Loading...</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Total Records:</strong> <span id="totalRecords">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Donor Form -->
+            <section id="addDonor" class="section">
+                <h2><i class="fas fa-user-plus"></i> Add New Donor</h2>
+                <form id="donorForm" onsubmit="return addDonor(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="donorName">Full Name *</label>
+                            <input type="text" id="donorName" required pattern="[A-Za-z]+\s+[A-Za-z]+"
+                                title="Please enter first and last name">
+                            <span class="error-message" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donorId">National ID *</label>
+                            <input type="text" id="donorId" required pattern="\d{14}" maxlength="14"
+                                title="Exactly 14 digits required">
+                            <span class="error-message" id="idError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donorGender">Gender *</label>
+                            <select id="donorGender" required>
+                                <option value="">Select</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donorAddress">Address *</label>
+                            <input type="text" id="donorAddress" required minlength="10" maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donorEmail">Email *</label>
+                            <input type="email" id="donorEmail" required pattern="[^\s@]+@[^\s@]+\.[^\s@]+">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donorMobile">Mobile *</label>
+                            <input type="tel" id="donorMobile" required pattern="01[0-9]{9}" maxlength="11"
+                                title="11 digits starting with 01">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donorBlood">Blood Type *</label>
+                            <select id="donorBlood" required>
+                                <option value="">Select</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Diseases (if any)</label>
+                        <div id="diseasesContainer">
+                            <input type="text" class="disease-input" placeholder="Enter disease (leave empty to skip)">
+                        </div>
+                        <button type="button" onclick="addDiseaseField()" class="add-btn">
+                            <i class="fas fa-plus"></i> Add Another Disease
+                        </button>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-save"></i> Save Donor
+                        </button>
+                        <button type="reset" class="reset-btn">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Add Recipient Form -->
+            <section id="addRecipient" class="section">
+                <h2><i class="fas fa-user-injured"></i> Add Recipient</h2>
+                <form id="recipientForm" onsubmit="return addRecipient(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="recipientName">Patient Name *</label>
+                            <input type="text" id="recipientName" required pattern="[A-Za-z]+\s+[A-Za-z]+">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipientId">National ID *</label>
+                            <input type="text" id="recipientId" required pattern="\d{14}" maxlength="14">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipientGender">Gender *</label>
+                            <select id="recipientGender" required>
+                                <option value="">Select</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipientAddress">Address *</label>
+                            <input type="text" id="recipientAddress" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipientEmail">Email *</label>
+                            <input type="email" id="recipientEmail" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipientMobile">Mobile *</label>
+                            <input type="tel" id="recipientMobile" required pattern="01[0-9]{9}" maxlength="11">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipientBlood">Blood Needed *</label>
+                            <select id="recipientBlood" required>
+                                <option value="">Select</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipientUnits">Units Needed *</label>
+                            <input type="number" id="recipientUnits" required min="1" max="100" value="1">
+                            <span class="unit-info">(1 unit = 450 ml)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipientHospital">Hospital *</label>
+                            <input type="text" id="recipientHospital" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipientUrgent">Urgent Case</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="recipientUrgent">
+                                <label for="recipientUrgent">Mark as urgent</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" id="bloodWarning" style="display: none;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>Warning: Insufficient Blood Available!</strong>
+                            <p id="warningDetails"></p>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-save"></i> Save Recipient
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Record Donation -->
+            <section id="recordDonation" class="section">
+                <h2><i class="fas fa-syringe"></i> Record Donation</h2>
+                <form id="donationForm" onsubmit="return recordDonation(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="donorIdDonation">Donor ID *</label>
+                            <input type="text" id="donorIdDonation" required>
+                            <button type="button" onclick="searchDonorById()" class="small-btn">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+
+                        <div id="donorInfo" class="donor-info-box" style="display: none;">
+                            <div class="info-item">
+                                <strong>Name:</strong> <span id="donorNameInfo"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Blood Type:</strong> <span id="donorBloodInfo"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Address:</strong> <span id="donorAddressInfo"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Last Donation:</strong> <span id="donorLastDonation"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Donation Count:</strong> <span id="donorCount"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Status:</strong> <span id="donorStatus"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donationAmount">Amount (ml) *</label>
+                            <input type="number" id="donationAmount" required min="100" max="500" value="450" step="10">
+                            <span class="unit-info">Standard: 450 ml (1 unit)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donationStaff">Staff Name *</label>
+                            <input type="text" id="donationStaff" required>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-check-circle"></i> Record Donation
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- View Donors -->
+            <section id="viewDonors" class="section">
+                <h2><i class="fas fa-users"></i> Donors List</h2>
+                <div class="filter-bar">
+                    <input type="text" id="searchDonors" placeholder="Search donors..." onkeyup="filterDonors()">
+                    <select id="filterBloodType" onchange="filterDonors()">
+                        <option value="">All Blood Types</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                    <select id="filterGender" onchange="filterDonors()">
+                        <option value="">All Genders</option>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table id="donorsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>ID</th>
+                                <th>Gender</th>
+                                <th>Blood</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Address</th>
+                                <th>Donations</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donorsTableBody">
+                            <!-- Donors will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat">
+                        <strong>Total Donors:</strong> <span id="totalDonorsStat">0</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Male:</strong> <span id="maleDonors">0</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Female:</strong> <span id="femaleDonors">0</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Active:</strong> <span id="activeDonors">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View Recipients -->
+            <section id="viewRecipients" class="section">
+                <h2><i class="fas fa-hospital-user"></i> Recipients List</h2>
+                <div class="filter-bar">
+                    <input type="text" id="searchRecipients" placeholder="Search recipients..."
+                        onkeyup="filterRecipients()">
+                    <select id="filterRecipientBlood" onchange="filterRecipients()">
+                        <option value="">All Blood Types</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Gender</th>
+                                <th>Blood Needed</th>
+                                <th>Hospital</th>
+                                <th>Address</th>
+                                <th>Units</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recipientsTableBody">
+                            <!-- Recipients will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat">
+                        <strong>Total Recipients:</strong> <span id="totalRecipientsStat">0</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Urgent Cases:</strong> <span id="urgentRecipients">0</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Total Units Needed:</strong> <span id="totalUnitsNeeded">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View Donations -->
+            <section id="viewDonations" class="section">
+                <h2><i class="fas fa-history"></i> Donations History</h2>
+                <div class="filter-bar">
+                    <input type="text" id="searchDonations" placeholder="Search donations..."
+                        onkeyup="filterDonations()">
+                    <select id="filterDonationBlood" onchange="filterDonations()">
+                        <option value="">All Blood Types</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Donor Name</th>
+                                <th>Blood Type</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Amount</th>
+                                <th>Address</th>
+                                <th>Staff</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donationsTableBody">
+                            <!-- Donations will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat">
+                        <strong>Total Donations:</strong> <span id="totalDonationsStat">0</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Unique Donors:</strong> <span id="uniqueDonors">0</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Total Blood Collected:</strong> <span id="totalBloodCollected">0 ml</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Total Units:</strong> <span id="totalUnits">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section id="search" class="section">
+                <h2><i class="fas fa-search"></i> Search Data</h2>
+                <div class="search-tabs">
+                    <button class="tab-btn active" onclick="showTab('quickSearch')">Quick Search</button>
+                    <button class="tab-btn" onclick="showTab('donorSearch')">Donor Search</button>
+                    <button class="tab-btn" onclick="showTab('recipientSearch')">Recipient Search</button>
+                </div>
+
+                <div class="tab-content active" id="quickSearch">
+                    <div class="form-group">
+                        <label>Search Term</label>
+                        <input type="text" id="quickSearchTerm" placeholder="Enter name, ID, email, address...">
+                        <button onclick="quickSearch()" class="submit-btn">
+                            <i class="fas fa-search"></i> Search All
+                        </button>
+                    </div>
+
+                    <div class="search-results" id="quickResults">
+                        <!-- Results will appear here -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="donorSearch">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Search by Name</label>
+                            <input type="text" id="donorSearchName" placeholder="Donor name">
+                            <button onclick="searchDonorByName()" class="small-btn">Search</button>
+                        </div>
+                        <div class="form-group">
+                            <label>Search by ID</label>
+                            <input type="text" id="donorSearchId" placeholder="National ID">
+                            <button onclick="searchDonorByIdField()" class="small-btn">Search</button>
+                        </div>
+                    </div>
+                    <div class="search-results" id="donorResults"></div>
+                </div>
+
+                <div class="tab-content" id="recipientSearch">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Search by Name</label>
+                            <input type="text" id="recipientSearchName" placeholder="Patient name">
+                            <button onclick="searchRecipientByName()" class="small-btn">Search</button>
+                        </div>
+                        <div class="form-group">
+                            <label>Search by Hospital</label>
+                            <input type="text" id="recipientSearchHospital" placeholder="Hospital name">
+                            <button onclick="searchRecipientByHospital()" class="small-btn">Search</button>
+                        </div>
+                    </div>
+                    <div class="search-results" id="recipientResults"></div>
+                </div>
+            </section>
+
+            <!-- Matching Section -->
+            <section id="matching" class="section">
+                <h2><i class="fas fa-handshake"></i> Donor-Recipient Matching</h2>
+                <div class="form-group">
+                    <button onclick="matchAllRecipients()" class="submit-btn">
+                        <i class="fas fa-cogs"></i> Match All Recipients
+                    </button>
+                    <button onclick="showUrgentMatches()" class="submit-btn" style="background: #e67e22;">
+                        <i class="fas fa-exclamation-triangle"></i> Show Urgent Cases Only
+                    </button>
+                </div>
+
+                <div class="matching-results" id="matchingResults">
+                    <!-- Matching results will appear here -->
+                </div>
+            </section>
+
+            <!-- Blood Inventory -->
+            <section id="inventory" class="section">
+                <h2><i class="fas fa-warehouse"></i> Blood Inventory</h2>
+                <div class="filter-bar">
+                    <button onclick="updateInventory()" class="small-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button onclick="printInventory()" class="small-btn">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+
+                <div class="inventory-grid" id="inventoryGrid">
+                    <!-- Inventory cards will be generated by JavaScript -->
+                </div>
+
+                <div class="inventory-summary">
+                    <h3>Inventory Summary</h3>
+                    <div class="stats-bar">
+                        <div class="stat">
+                            <strong>Total Blood Available:</strong> <span id="totalBloodAvailable">0 ml</span>
+                        </div>
+                        <div class="stat">
+                            <strong>Total Units:</strong> <span id="totalInventoryUnits">0</span>
+                        </div>
+                        <div class="stat">
+                            <strong>Critical Types:</strong> <span id="criticalTypes">0</span>
+                        </div>
+                        <div class="stat">
+                            <strong>Low Stock Types:</strong> <span id="lowStockTypes">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inventory-chart">
+                    <h3>Blood Availability Chart</h3>
+                    <canvas id="inventoryChart" width="400" height="200"></canvas>
+                </div>
+            </section>
+
+            <!-- Blood Compatibility -->
+            <section id="compatibility" class="section">
+                <h2><i class="fas fa-heartbeat"></i> Blood Compatibility Checker</h2>
+                <div class="compatibility-grid">
+                    <div class="compatibility-form">
+                        <div class="form-group">
+                            <label for="compatibilityDonor">Donor Blood Type</label>
+                            <select id="compatibilityDonor">
+                                <option value="">Select Donor Blood</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compatibilityRecipient">Recipient Blood Type</label>
+                            <select id="compatibilityRecipient">
+                                <option value="">Select Recipient Blood</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+
+                        <button onclick="checkCompatibility()" class="submit-btn">
+                            <i class="fas fa-check"></i> Check Compatibility
+                        </button>
+
+                        <div class="compatibility-rules">
+                            <h4>Compatibility Rules:</h4>
+                            <ul>
+                                <li>O- can donate to all (Universal Donor)</li>
+                                <li>AB+ can receive from all (Universal Recipient)</li>
+                                <li>Rh+ can receive from Rh+ and Rh-</li>
+                                <li>Rh- can only receive from Rh-</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="compatibility-result" id="compatibilityResult">
+                        <div class="result-placeholder">
+                            <i class="fas fa-question-circle" style="font-size: 4rem; color: #7f8c8d;"></i>
+                            <p>Select donor and recipient blood types to check compatibility</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compatibility-table">
+                    <h3>Compatibility Matrix</h3>
+                    <table class="compat-table">
+                        <thead>
+                            <tr>
+                                <th>Donor \ Recipient</th>
+                                <th>A+</th>
+                                <th>A-</th>
+                                <th>B+</th>
+                                <th>B-</th>
+                                <th>AB+</th>
+                                <th>AB-</th>
+                                <th>O+</th>
+                                <th>O-</th>
+                            </tr>
+                        </thead>
+                        <tbody id="compatibilityMatrix">
+                            <!-- Will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Edit/Delete Donor -->
+            <section id="editDelete" class="section">
+                <h2><i class="fas fa-edit"></i> Edit/Delete Donor</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editDonorId">Donor ID</label>
+                        <input type="text" id="editDonorId" placeholder="Enter donor ID">
+                        <button onclick="searchForEdit()" class="small-btn">
+                            <i class="fas fa-search"></i> Find Donor
+                        </button>
+                    </div>
+                </div>
+
+                <div id="editDonorForm" style="display: none;">
+                    <h3>Edit Donor Information</h3>
+                    <form onsubmit="return saveEditedDonor(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="editDonorName">Name</label>
+                                <input type="text" id="editDonorName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editDonorGender">Gender</label>
+                                <select id="editDonorGender" required>
+                                    <option value="M">Male</option>
+                                    <option value="F">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="editDonorAddress">Address</label>
+                                <input type="text" id="editDonorAddress" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editDonorEmail">Email</label>
+                                <input type="email" id="editDonorEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editDonorMobile">Mobile</label>
+                                <input type="tel" id="editDonorMobile" required pattern="01[0-9]{9}">
+                            </div>
+                            <div class="form-group">
+                                <label for="editDonorBlood">Blood Type</label>
+                                <select id="editDonorBlood" required>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="editDonorStatus">Active Status</label>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="editDonorStatus">
+                                    <label for="editDonorStatus">Active Donor</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <button type="button" onclick="confirmDelete()" class="danger-btn">
+                                <i class="fas fa-trash"></i> Delete Donor
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="deleteConfirmation" style="display: none; margin-top: 2rem;">
+                    <div class="warning-box">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>Confirm Deletion</strong>
+                            <p>Are you sure you want to delete donor: <span id="deleteDonorName"></span>?</p>
+                            <p>This action cannot be undone!</p>
+                        </div>
+                    </div>
+                    <div class="form-buttons">
+                        <button onclick="performDelete()" class="danger-btn">
+                            <i class="fas fa-trash"></i> Confirm Delete
+                        </button>
+                        <button onclick="cancelDelete()" class="reset-btn">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Update Data -->
+            <section id="updateData" class="section">
+                <h2><i class="fas fa-sync-alt"></i> Update Data</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="updateDonorId">Donor ID to Update</label>
+                        <input type="text" id="updateDonorId" placeholder="Enter donor ID">
+                        <button onclick="loadDonorForUpdate()" class="small-btn">
+                            <i class="fas fa-user-edit"></i> Load Donor
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updateRecipientId">Recipient ID to Update</label>
+                        <input type="text" id="updateRecipientId" placeholder="Enter recipient ID">
+                        <button onclick="loadRecipientForUpdate()" class="small-btn">
+                            <i class="fas fa-user-edit"></i> Load Recipient
+                        </button>
+                    </div>
+                </div>
+
+                <div id="updateDonorForm" style="display: none; margin-top: 2rem;">
+                    <h3>Update Donor Information</h3>
+                    <!-- Form will be generated by JavaScript -->
+                </div>
+
+                <div id="updateRecipientForm" style="display: none; margin-top: 2rem;">
+                    <h3>Update Recipient Information</h3>
+                    <!-- Form will be generated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Our Team Section -->
+            <section id="ourTeam" class="section">
+                <h2><i class="fas fa-users"></i> LifeStream Team</h2>
+
+                <div class="team-intro">
+                    <div class="team-logo">
+                        <i class="fas fa-heartbeat" style="font-size: 4rem; color: #d32f2f;"></i>
+                        <h3>LifeStream</h3>
+                        <p>Blood Bank Management System Development Team</p>
+                    </div>
+
+                    <div class="team-description">
+                        <p>We are the LifeStream team, dedicated to developing innovative healthcare solutions.
+                            Our Blood Bank Management System aims to streamline blood donation processes and save lives.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="team-members-grid">
+                    <div class="team-member-card">
+                        <div class="member-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3 class="member-name">Abdullah Yasser Ibrahim</h3>
+                        <p class="member-role"> Frontend Developer & Backend Developer </p>
+                        <p class="member-contact">System Architecture & Core Development</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">System Design</span>
+                        </div>
+                    </div>
+
+                    <div class="team-member-card">
+                        <div class="member-avatar">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="member-name">Youssef El Sayed</h3>
+                        <p class="member-role">Team Leader & Lead Developer</p>
+                        <p class="member-contact">UI/UX Design & Frontend Implementation</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">UI Design</span>
+                        </div>
+                    </div>
+
+                    <div class="team-member-card">
+                        <div class="member-avatar">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="member-name">Momen Mohamed</h3>
+                        <p class="member-role">Backend Developer</p>
+                        <p class="member-contact">Data Management & Logic Implementation</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Data Structures</span>
+                            <span class="skill-tag">Algorithms</span>
+                            <span class="skill-tag">Validation</span>
+                        </div>
+                    </div>
+
+                    <div class="team-member-card">
+                        <div class="member-avatar">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3 class="member-name">Youssef Mohamed</h3>
+                        <p class="member-role">Quality Assurance</p>
+                        <p class="member-contact">Testing & Documentation</p>
+                        <div class="member-skills">
+                            <span class="skill-tag">Testing</span>
+                            <span class="skill-tag">Documentation</span>
+                            <span class="skill-tag">Validation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-achievements">
+                    <h3>Project Achievements</h3>
+                    <div class="achievements-grid">
+                        <div class="achievement-card">
+                            <i class="fas fa-trophy"></i>
+                            <h4>Complete System</h4>
+                            <p>Fully functional blood bank management system</p>
+                        </div>
+                        <div class="achievement-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Data Security</h4>
+                            <p>Advanced validation and data protection</p>
+                        </div>
+                        <div class="achievement-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Real-time Tracking</h4>
+                            <p>Live inventory and donor matching</p>
+                        </div>
+                        <div class="achievement-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>Responsive Design</h4>
+                            <p>Works on all devices and screen sizes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-contact">
+                    <h3>System Information</h3>
+                    <div class="contact-info">
+                        <p><strong>System Version:</strong> 4.0</p>
+                        <p><strong>Development Team:</strong> LifeStream</p>
+                        <p><strong>Project Type:</strong> Blood Bank Management System</p>
+                        <p><strong>Technologies Used:</strong> HTML5, CSS3, JavaScript, LocalStorage</p>
+                        <p><strong>Features:</strong> Donor Management, Recipient Tracking, Blood Inventory,
+                            Compatibility Checking</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer"></div>
+
+    <!-- JavaScript Files -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
